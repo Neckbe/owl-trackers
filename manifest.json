@@ -1,0 +1,17 @@
+{
+  "name": "Owl Trackers (Neckbe)",
+  "version": "1.4.4",
+  "manifest_version": 1,
+  "author": "Seamus Finlayson (Fork by Neckbe)",
+  "homepage_url": "https://github.com/Neckbe/owl-trackers",
+  "icon": "https://neckbe.github.io/owl-trackers/owl-trackers-logo.svg",
+  "background_url": "https://neckbe.github.io/owl-trackers/src/background/background.html",
+  "description": "Elegant system-agnostic token trackers",
+  "action": {
+    "title": "Owl Trackers",
+    "icon": "https://neckbe.github.io/owl-trackers/owl-trackers-logo-outline.svg",
+    "popover": "https://neckbe.github.io/owl-trackers/src/action/action.html",
+    "height": 400,
+    "width": 300
+  }
+}

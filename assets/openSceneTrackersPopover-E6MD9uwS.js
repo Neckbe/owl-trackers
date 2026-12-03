@@ -1,0 +1,1 @@
+import{D as e,O as t}from"./defaultTrackersState-BycAaM41.js";function n(){t.popover.open({id:e(`scene-editor`),url:`https://neckbe.github.io/owl-trackers/src/sceneEditor/sceneEditor.html`,height:550,width:430,anchorOrigin:{horizontal:`CENTER`,vertical:`CENTER`},transformOrigin:{horizontal:`CENTER`,vertical:`CENTER`}})}export{n as t};
