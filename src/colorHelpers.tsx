@@ -1,104 +1,117 @@
-export function getBackgroundColor(colorNumber: number) {
-  let color: string;
-  switch (colorNumber % 9) {
+export function getBackgroundColor(colorNumber: number, customColor?: string | null) {
+  if (customColor) return "";
+  
+  switch (colorNumber % 18) {
     default:
     case 0:
-      color = "bg-tracker-light-fuchsia  dark:bg-tracker-dark-fuchsia";
-      break;
+      return "bg-tracker-light-fuchsia dark:bg-tracker-dark-fuchsia";
     case 1:
-      color = "bg-tracker-light-pink dark:bg-tracker-dark-pink";
-      break;
+      return "bg-tracker-light-pink dark:bg-tracker-dark-pink";
     case 2:
-      color = "bg-tracker-light-red dark:bg-tracker-dark-red";
-      break;
+      return "bg-tracker-light-red dark:bg-tracker-dark-red";
     case 3:
-      color = "bg-tracker-light-orange dark:bg-tracker-dark-orange";
-      break;
+      return "bg-tracker-light-orange dark:bg-tracker-dark-orange";
     case 4:
-      color = "bg-tracker-light-yellow dark:bg-tracker-dark-yellow";
-      break;
+      return "bg-tracker-light-yellow dark:bg-tracker-dark-yellow";
     case 5:
-      color = "bg-tracker-light-lime dark:bg-tracker-dark-lime";
-      break;
+      return "bg-tracker-light-lime dark:bg-tracker-dark-lime";
     case 6:
-      color = "bg-tracker-light-emerald dark:bg-tracker-dark-emerald";
-      break;
+      return "bg-tracker-light-emerald dark:bg-tracker-dark-emerald";
     case 7:
-      color = "bg-tracker-light-cyan dark:bg-tracker-dark-cyan";
-      break;
+      return "bg-tracker-light-cyan dark:bg-tracker-dark-cyan";
     case 8:
-      color = "bg-tracker-light-blue dark:bg-tracker-dark-blue";
-      break;
+      return "bg-tracker-light-blue dark:bg-tracker-dark-blue";
+    case 9:
+      return "bg-tracker-light-indigo dark:bg-tracker-dark-indigo";
+    case 10:
+      return "bg-tracker-light-magenta dark:bg-tracker-dark-magenta";
+    case 11:
+      return "bg-tracker-light-rose dark:bg-tracker-dark-rose";
+    case 12:
+      return "bg-tracker-light-amber dark:bg-tracker-dark-amber";
+    case 13:
+      return "bg-tracker-light-gold dark:bg-tracker-dark-gold";
+    case 14:
+      return "bg-tracker-light-teal dark:bg-tracker-dark-teal";
+    case 15:
+      return "bg-tracker-light-sky dark:bg-tracker-dark-sky";
+    case 16:
+      return "bg-tracker-light-slate dark:bg-tracker-dark-slate";
+    case 17:
+      return "bg-tracker-light-brown dark:bg-tracker-dark-brown";
   }
-  return color;
 }
 
 export function getOutlineColor(colorNumber: number) {
-  let color: string;
-  switch (colorNumber % 9) {
+  switch (colorNumber % 18) {
     default:
     case 0:
-      color = "outline-tracker-light-fuchsia";
-      break;
+      return "outline-tracker-light-fuchsia";
     case 1:
-      color = "outline-tracker-light-pink";
-      break;
+      return "outline-tracker-light-pink";
     case 2:
-      color = "outline-tracker-light-red";
-      break;
+      return "outline-tracker-light-red";
     case 3:
-      color = "outline-tracker-light-orange";
-      break;
+      return "outline-tracker-light-orange";
     case 4:
-      color = "outline-tracker-light-yellow";
-      break;
+      return "outline-tracker-light-yellow";
     case 5:
-      color = "outline-tracker-light-lime";
-      break;
+      return "outline-tracker-light-lime";
     case 6:
-      color = "outline-tracker-light-emerald";
-      break;
+      return "outline-tracker-light-emerald";
     case 7:
-      color = "outline-tracker-light-cyan";
-      break;
+      return "outline-tracker-light-cyan";
     case 8:
-      color = "outline-tracker-light-blue";
-      break;
+      return "outline-tracker-light-blue";
+    case 9:
+      return "outline-tracker-light-indigo";
+    case 10:
+      return "outline-tracker-light-magenta";
+    case 11:
+      return "outline-tracker-light-rose";
+    case 12:
+      return "outline-tracker-light-amber";
+    case 13:
+      return "outline-tracker-light-gold";
+    case 14:
+      return "outline-tracker-light-teal";
+    case 15:
+      return "outline-tracker-light-sky";
+    case 16:
+      return "outline-tracker-light-slate";
+    case 17:
+      return "outline-tracker-light-brown";
   }
-  return color;
 }
 
 export function getColor(colorNumber: number) {
-  let color: string;
-  switch (colorNumber % 9) {
+  switch (colorNumber % 18) {
     default:
     case 0:
-      color = "#9c43b2";
-      break;
+      return "#9c43b2";
     case 1:
-      color = "#af2d6c";
-      break;
+      return "#af2d6c";
     case 2:
-      color = "#ab2022";
-      break;
+      return "#ab2022";
     case 3:
-      color = "#c85217";
-      break;
+      return "#c85217";
     case 4:
-      color = "#a58421";
-      break;
+      return "#a58421";
     case 5:
-      color = "#6d9142";
-      break;
+      return "#6d9142";
     case 6:
-      color = "#378873";
-      break;
+      return "#378873";
     case 7:
-      color = "#5092a3";
-      break;
+      return "#5092a3";
     case 8:
-      color = "#4064a4";
-      break;
-  }
-  return color;
-}
+      return "#4064a4";
+    case 9:
+      return "#5b46a8";
+    case 10:
+      return "#a8328a";
+    case 11:
+      return "#b03746";
+    case 12:
+      return "#c06a1e";
+    case 13:
+     
