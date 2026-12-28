@@ -1,0 +1,64 @@
+<!doctype html><meta charset="utf-8"><title>SDK integration fixture</title>
+<style>body{margin:0;background:#111}iframe{border:0;width:310px;height:290px}</style>
+<iframe id="frame" title="extension"></iframe>
+<script type="module">
+import {KEYS,clone} from '../src/ui/model.js';
+const f=document.querySelector('#frame');
+const legacy=[
+ {id:'hp',variant:'value-max',color:2,customColor:'#c9505e',name:'HP',value:38,max:52,extra:{keep:true}},
+ {id:'ac',variant:'value',color:8,value:17,name:'AC',showOnMap:false},
+ {id:'marker',variant:'checkbox',color:4,name:'Marker',checked:true},
+ {id:'spell',variant:'spell-slots',color:9,name:'Spells',slots:[{level:1,max:4,used:1},{level:2,max:3,used:2,x:'keep'}],pact:{level:2,max:2,used:1}},
+ {id:'future',variant:'unknown-future',value:123,custom:{keep:'yes'}}
+];
+const basic={type:'IMAGE',layer:'CHARACTER',visible:true,createdUserId:'player',position:{x:0,y:0},scale:{x:1,y:1},rotation:0,grid:{dpi:100,offset:{x:0,y:0}},image:{width:100,height:100,url:'https://example.invalid/token.png',mime:'image/png'},zIndex:0,locked:false,disableHit:false};
+let items=[{...basic,id:'a',name:'Legacy A',metadata:{[KEYS.trackers]:legacy,[KEYS.hidden]:false,'other/metadata':{keep:42},[KEYS.points]:{version:1,max:64,current:30,maxLevel:6,limitHigh:true,highUsed:[],extra:'keep'}}},
+ {...basic,id:'b',name:'Legacy B',createdUserId:'other',metadata:{[KEYS.trackers]:[{id:'other',variant:'counter',name:'Other',color:1,value:8}],'another/key':'keep'}}];
+let selection=['a'],role='GM',permissions=['CHARACTER_UPDATE','CHARACTER_OWNER_ONLY'],theme='DARK',ready=true;
+let scene={[KEYS.trackers]:[{id:'default',variant:'value',color:3,name:'Initiative',value:0}],'other/scene':'untouched'};
+let room={[KEYS.settings]:{verticalOffset:0,trackersAboveToken:false,barHeightIsReduced:false,segmentsEnabled:false,segmentSettings:[],extraSetting:'keep'},'other/room':7};
+let events=[],writes=[],menus=[],delay=0;
+function send(id,data){f.contentWindow.postMessage({id,data},location.origin)}
+function response(msg,data={}){if(msg.nonce)send(msg.id+'_RESPONSE'+msg.nonce,data)}
+function changed(){send('OBR_SCENE_ITEMS_EVENT_CHANGE',{items:clone(items)})}
+function playerChanged(){send('OBR_PLAYER_EVENT_CHANGE',{player:{id:'player',role,selection}})}
+window.fixture={
+ get items(){return clone(items)},get scene(){return clone(scene)},get room(){return clone(room)},get writes(){return clone(writes)},get menus(){return clone(menus)},get events(){return clone(events)},
+ select(id){selection=id?[id]:[];playerChanged()},role(v){role=v;playerChanged()},theme(v){theme=v;send('OBR_THEME_EVENT_CHANGE',{theme:{mode:v}})},
+ hide(id,v){items.find(x=>x.id===id).metadata[KEYS.hidden]=v;changed()},
+ delay(v){delay=v},conflict(){items[0].metadata[KEYS.trackers][0].value=777;changed()},
+ load(path='src/trackerMenu/trackerMenu.html',width=310,height=290,sceneReady=true){
+   ready=sceneReady;f.style.width=width+'px';f.style.height=height+'px';
+   const u=new URL('../'+path,location.href);u.searchParams.set('obrref',btoa(location.origin+' fixture-room'));
+   f.src=u.href;
+ }
+};
+f.addEventListener('load',()=>send('OBR_READY',{ref:'fixture',userId:'player'}));
+window.addEventListener('message',async e=>{
+ if(e.source!==f.contentWindow||e.origin!==location.origin||!e.data?.id)return;
+ const m=e.data,d=m.data||{};events.push(m.id);
+ switch(m.id){
+  case 'OBR_PLAYER_GET_ROLE':return response(m,{role});
+  case 'OBR_PLAYER_GET_SELECTION':return response(m,{selection});
+  case 'OBR_THEME_GET_THEME':return response(m,{theme:{mode:theme}});
+  case 'OBR_ROOM_GET_PERMISSIONS':return response(m,{permissions});
+  case 'OBR_ROOM_GET_METADATA':return response(m,{metadata:clone(room)});
+  case 'OBR_SCENE_IS_READY':return response(m,{ready});
+  case 'OBR_SCENE_GET_METADATA':return response(m,{metadata:clone(scene)});
+  case 'OBR_SCENE_ITEMS_GET_ITEMS':return response(m,{items:clone(items.filter(i=>d.ids.includes(i.id)))});
+  case 'OBR_SCENE_ITEMS_GET_ALL_ITEMS':return response(m,{items:clone(items)});
+  case 'OBR_SCENE_ITEMS_UPDATE_ITEMS':{
+    if(delay)await new Promise(r=>setTimeout(r,delay));
+    for(const patch of d.updates){const item=items.find(i=>i.id===patch.id);if(item)Object.assign(item,clone(patch));}
+    writes.push(clone(d.updates));changed();return response(m);
+  }
+  case 'OBR_SCENE_SET_METADATA':scene={...scene,...clone(d.update)};writes.push({scene:d.update});send('OBR_SCENE_METADATA_EVENT_CHANGE',{metadata:scene});return response(m);
+  case 'OBR_ROOM_SET_METADATA':room={...room,...clone(d.update)};writes.push({room:d.update});send('OBR_ROOM_METADATA_EVENT_CHANGE',{metadata:room});return response(m);
+  case 'OBR_CONTEXT_MENU_CREATE':menus.push(clone(d));return response(m);
+  case 'OBR_POPOVER_OPEN':case 'OBR_POPOVER_CLOSE':return response(m);
+  case 'OBR_SCENE_GRID_GET_DPI':return response(m,{dpi:100});
+  default:if(m.nonce)return response(m);
+ }
+});
+window.fixture.load();
+</script>

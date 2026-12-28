@@ -1,18 +1,6 @@
 #!/usr/bin/env bash
 set -e
-
-HOST="whc"
-REMOTE_PROJECT_DIR="owl-trackers"
-PUBLISH_DIRECTORY="dist"
-
-PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
-
-pnpm build
-
-sftp $HOST << EOF
-cd public_html/$REMOTE_PROJECT_DIR
-rm -r assets
-lcd "$PROJECT_DIR/$PUBLISH_DIRECTORY"
-put -r *
-bye
-EOF
+cd "$(dirname "$0")"
+npm test
+npm run build
+echo "Static release is in dist/. Publish with your existing GitHub Pages configuration."
