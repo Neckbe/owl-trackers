@@ -1,6 +1,6 @@
 import {O as OBR,A as buildImage} from '../../assets/defaultTrackersState-BycAaM41.js';
-import {fitPopover} from '../ui-1.5.3/fit.js';
-import {CONDITION_POPOVER} from '../ui-1.5.3/menu.js';
+import {fitPopover} from '../ui-1.5.4/fit.js';
+import {CONDITION_POPOVER} from '../ui-1.5.4/menu.js';
 import {mountConditions} from './view.js';
 if(OBR.isAvailable)OBR.onReady(()=>{
  const root=document.querySelector('#root');

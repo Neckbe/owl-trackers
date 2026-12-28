@@ -1,6 +1,6 @@
 import {CATALOG,BY_ID} from './catalog.js';
 import {conditionSets,matches,canMark,applyCondition,markerUrl} from './markers.js';
-import {h,patchChildren} from '../ui-1.5.3/dom.js';
+import {h,patchChildren} from '../ui-1.5.4/dom.js';
 const PAGE=16;
 export function mountConditions(obr,root,{buildImage,close,icon=markerUrl,preview=false}){
  let items=[],ids=[],role=null,permissions=[],query='',page=0,loading=true,ready=false,epoch=0,revision=0,error='',alive=true,working=false;

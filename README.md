@@ -1,4 +1,4 @@
-# Owl Trackers (Neckbe) — 1.5.3
+# Owl Trackers (Neckbe) — 1.5.4
 System-agnostic token trackers for Owlbear Rodeo, forked from [SeamusFinlayson/owl-trackers](https://github.com/SeamusFinlayson/owl-trackers).
 
 **Инструкция на русском:** [UPDATE_RU.md](UPDATE_RU.md).
@@ -8,8 +8,9 @@ Use the existing installation URL: https://neckbe.github.io/owl-trackers/manifes
 
 The repository root is ready to serve on GitHub Pages. Upload the contents of the update archive over the existing main branch and wait for Pages to deploy. Keep the existing manifest URL and metadata namespace. Refresh the Owlbear room. No install or build step is required.
 
-## 1.5.3
-- The context-menu tracker now opens an anchored popover, sized to its actual content using the documented Owlbear Popover API. Noncasters start at 260px wide; casters at 330px, then width and height adjust. A very small viewport is the only normal constraint; overflow remains reachable.
+## 1.5.4
+- Restored the **native hover embed**, with the original GM and player menu IDs. The documented host API supplies a fixed embed height (430px) and does not expose live resize for this kind of menu. The normal gameplay layout is condensed and uses the full width for Hit Dice; the magic column exists only with actual slots. A measured-overflow ↗ button opens the optional, dynamically fitted larger popover when needed. A genuine host limitation is not worked around with unsupported iframe access.
+- Spell level pips never wrap at normal compact widths. Full labels can wrap to two lines, and solid/hollow spells and tile values remain readable in both themes even with very dark or light custom colours. All quick controls preserve their existing actions.
 - A separate **Состояния / Conditions** entry next to Owl Trackers opens 62 original Condition Markers. Select a marker to attach it to the token, select again or use its active chip to remove it. Search Russian and English, page through 16 icons, apply to multiple selected tokens. No remote marker host or additional plugin required.
 - Existing recognized Condition Markers use their original metadata tag and exact names, so they are not duplicated by this integration; the tracker metadata and unrelated attachments are left untouched. If the original extension is also installed, disable its duplicate UI after verifying the markers in the new menu.
 - Unified gameplay view: stats / Hit Dice on the left and spell slots on the right, but **only when at least one actual spell slot is configured**. Noncasters use the full width. No magic tab, no duplicated spell-point system.
@@ -26,7 +27,7 @@ The one-upload UPDATE archive omits unchanged original files and test fixtures t
 - `node scripts/preview-offline.mjs`: single-file offline interactive demo with fake data only.
 - Optional browser test: install Playwright separately and its Chromium browser; `npm run test:browser` (`CHROMIUM_PATH` may specify an installed executable).
 
-Current editable modules: `src/ui-1.5.3/`. Earlier UI releases, TS/React sources, previous dependencies and historic assets remain in the original repository as reference / cached-client compatibility. The root `deploy.yml` is an optional GitHub Actions workflow template, not required for branch-root GitHub Pages.
+Current editable modules: `src/ui-1.5.4/`. Earlier UI releases, TS/React sources, previous dependencies and historic assets remain in the original repository as reference / cached-client compatibility. The root `deploy.yml` is an optional GitHub Actions workflow template, not required for branch-root GitHub Pages.
 
 Rules reference (2014): [D&D Basic Rules – Adventuring / Resting](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/adventuring).
 
