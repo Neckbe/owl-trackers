@@ -1,28 +1,37 @@
-# Owl Trackers (Neckbe) — 1.5.0
+# Owl Trackers (Neckbe) — 1.5.3
 System-agnostic token trackers for Owlbear Rodeo, forked from [SeamusFinlayson/owl-trackers](https://github.com/SeamusFinlayson/owl-trackers).
 
-**Обновление на русском:** [UPDATE_RU.md](UPDATE_RU.md).
+**Инструкция на русском:** [UPDATE_RU.md](UPDATE_RU.md).
 
 ## Installation / update
 Use the existing installation URL: https://neckbe.github.io/owl-trackers/manifest.json
 
-The root of this repository is the ready-to-serve static site. For GitHub Pages deployed from the main branch and root directory, commit the supplied files at the repository root and wait for Pages to finish deploying. Do not change the manifest URL or metadata namespace. Refresh the Owlbear room. No install or build step is needed.
+The repository root is ready to serve on GitHub Pages. Upload the contents of the update archive over the existing main branch and wait for Pages to deploy. Keep the existing manifest URL and metadata namespace. Refresh the Owlbear room. No install or build step is required.
 
-## Features
-- Compact Stats and Magic tabs, expanded editor, Russian / English UI and Owlbear light/dark theme.
-- Number, current/max, counter and checkbox trackers. Inline arithmetic, quick +/- buttons, Shift for steps of 5, colors, map visibility, ordering, scene templates and JSON backup/merge.
-- Dedicated legacy-compatible spell-slot and Pact Magic cards, manual limits, optional full-caster presets, separate spell-point pool, per-level costs, short/long rest and single-action conditional undo.
-- Existing item and scene metadata is retained and edits merge only into the targeted records. New points use a separate metadata key. Unknown legacy records are preserved on writes, not normalized on load.
+## 1.5.3
+- The context-menu tracker now opens an anchored popover, sized to its actual content using the documented Owlbear Popover API. Noncasters start at 260px wide; casters at 330px, then width and height adjust. A very small viewport is the only normal constraint; overflow remains reachable.
+- A separate **Состояния / Conditions** entry next to Owl Trackers opens 62 original Condition Markers. Select a marker to attach it to the token, select again or use its active chip to remove it. Search Russian and English, page through 16 icons, apply to multiple selected tokens. No remote marker host or additional plugin required.
+- Existing recognized Condition Markers use their original metadata tag and exact names, so they are not duplicated by this integration; the tracker metadata and unrelated attachments are left untouched. If the original extension is also installed, disable its duplicate UI after verifying the markers in the new menu.
+- Unified gameplay view: stats / Hit Dice on the left and spell slots on the right, but **only when at least one actual spell slot is configured**. Noncasters use the full width. No magic tab, no duplicated spell-point system.
+- Each generic tracker has independent opt-in short/long rest rules: fill a resource to its max, set a specific number, add/subtract an amount, or set/clear a checkbox. Unconfigured trackers are not changed by rests.
+- Dedicated Hit Dice: configurable d6/d8/d10/d12 pools, Constitution modifier, one-click roll and spend, manual spend/restore, optional explicitly linked HP tracker. Long rest recovers half the total maximum (minimum one when dice are spent, D&D 2014); allocation is user-selectable when multiple die types compete for the recovery budget.
+- Ordinary spell slots restore on long rest, Pact Magic on short or long rest. Rest changes are one targeted metadata operation and can be undone.
+- Preserved responsive keyed controls and immediate optimistic updates with batched, verified SDK writes from 1.5.1. Unknown metadata, legacy spell points, and existing tracker IDs are preserved and never cleared during update. Spell points are not displayed, configured or spent in the new UI.
 
 ## Development
-Node 18+ is optional for local checks. The production implementation is native ES modules and CSS; no external runtime dependencies are newly required.
-- `npm run dev`: local static preview (open the printed demo URL; demo data is isolated).
-- `npm test`: model and SDK-message integration tests.
-- `npm run build`: copy the working site to `dist/`.
-- Optional real browser test: install Playwright locally and its Chromium browser; then use `npm run test:browser` (`CHROMIUM_PATH` can specify an installed executable).
+The one-upload UPDATE archive omits unchanged original files and test fixtures to stay within GitHub’s 100-file browser limit. The development archive includes the fixtures; they are not needed for the extension. Node 18+ is optional for local checks. Production uses native ES modules and CSS, and the same bundled Owlbear SDK and map overlay renderer.
+- `npm run dev`: local static preview, open the printed demo URL.
+- `npm test`: model, actual SDK bridge with a simulated DOM, delayed repeat-click tests, room/scene/editor and standalone demo checks.
+- `npm run build`: copy static files to `dist/`.
+- `node scripts/preview-offline.mjs`: single-file offline interactive demo with fake data only.
+- Optional browser test: install Playwright separately and its Chromium browser; `npm run test:browser` (`CHROMIUM_PATH` may specify an installed executable).
 
-The current editable UI is in `src/ui/`. The prior TS/React sources, the original package manifest / lockfile under `docs/`, and historic built assets are kept for reference and cached-client compatibility. The existing Owlbear SDK and map overlay bundle are reused locally; the active background has its embed size/URLs updated. See [docs/legacy-readme.md](docs/legacy-readme.md) for the original documentation. The root `deploy.yml` is an optional GitHub Actions workflow template, not required for branch-root GitHub Pages.
+Current editable modules: `src/ui-1.5.3/`. Earlier UI releases, TS/React sources, previous dependencies and historic assets remain in the original repository as reference / cached-client compatibility. The root `deploy.yml` is an optional GitHub Actions workflow template, not required for branch-root GitHub Pages.
+
+Rules reference (2014): [D&D Basic Rules – Adventuring / Resting](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/adventuring).
 
 ## Credits and license
+Condition Markers: [Keegan Bergman](https://github.com/kgbergman/conditionmarkers), Apache-2.0; artwork credit /u/JinxShadow. See [NOTICE](src/conditions/NOTICE.md) and [license](src/conditions/LICENSE-APACHE-2.0).
+
 Original Owl Trackers copyright (C) 2024 Seamus Finlayson; fork by Neckbe. GNU GPLv3 as declared by the original project.
-The logo uses “Owl Origami” by Lima Studios, from SVG Repo, licensed CC BY 4.0. Original attribution and project documentation are retained in `docs/legacy-readme.md`.
+The logo uses “Owl Origami” by Lima Studios, from SVG Repo, licensed CC BY 4.0. Original attribution and documentation in `docs/legacy-readme.md`.
