@@ -1,4 +1,4 @@
-# Owl Trackers (Neckbe) — 1.6.2
+# Owl Trackers (Neckbe) — 1.6.4
 System-agnostic token trackers for Owlbear Rodeo, forked from [SeamusFinlayson/owl-trackers](https://github.com/SeamusFinlayson/owl-trackers).
 
 **Инструкция на русском:** [UPDATE_RU.md](UPDATE_RU.md).
@@ -8,11 +8,12 @@ Use the existing installation URL: https://neckbe.github.io/owl-trackers/manifes
 
 The repository root is ready to serve on GitHub Pages. Upload the contents of the update archive over the existing main branch and wait for Pages to deploy. Keep the existing manifest URL and metadata namespace. Refresh the Owlbear room. No install or build step is required.
 
-## 1.6.2
+## 1.6.4
 - Optional per-resource “Hide maximum” setting: only the current value is shown in gameplay and on the token. The true maximum remains editable inside that tracker’s settings; all progress, percentage math, overflow and rest rules use the original maximum. Existing resources show both numbers unless explicitly opted in.
 - Selected Relic styling: 26 individually drawn resource plate silhouettes, gold engraved rims and small end ornaments. The same selected appearance is displayed behind the editable values in the gameplay/editor menus; the overall UI theme is unchanged.
 - Separate per-tracker outline color defaults to muted antique gold (#a18b64). The color picker and reset appear in the tracker settings. Existing tracker values, old icon IDs, and other metadata are untouched.
-- Personal expanded-menu width setting in the character editor: 240–600 px, numeric entry, slider, +/- and automatic defaults. The width is stored locally, not in token or room metadata. Native hover remains unchanged (the host only exposes embed height); ↗ opens the width-controlled popover, capped to the viewport. 
+- Separate per-token map scaling for badges and resource bars (50–200%, 100% default, individually resettable). The plate, texture, outline, number and row spacing scale together; tracker data and the gameplay menu are not resized.
+- Personal menu width: 240–600 px, numeric entry, slider, +/- and auto. Auto preserves the native hover submenu. A custom width now opens a named SDK popover when the hover iframe becomes visibly exposed (browser visibility observer; pointer entry fallback), without having to click Open. Width is synchronized through the current player’s metadata with local storage fallback. Owlbear's SDK cannot resize the host embed itself; the wider panel is a separate popover near the selected token, capped to the viewport.
 - Name-free compact appearance gallery, with accessible names and selection state.
 - Original retro-RPG pixel-art textures for all 26 silhouettes: engraved metal, stitched leather, cut gems, glass glints, enamel, bone and magic details. The 52 neutral-alpha sprites are small local PNGs (<50 KB total), so the current color shows through. They stay underneath the original-size text and only appear in the filled part of a resource; zero maximum stays black.
 - The 26 selected silhouettes now have subtle material textures (metal, glass, gemstone, leather, enamel, bone and organic/arcane details). The small clipped vector facets are tinted from the chosen color, stay beneath the unchanged value, and follow resource fill/overflow. Default plates remain plain; an empty/zero-max bar stays black. No network resources or bitmap downloads.
@@ -43,7 +44,7 @@ HOTFIX fits in one GitHub web upload over 1.5.3 or later. A fresh universal UPDA
 - `node scripts/preview-offline.mjs`: single-file offline interactive demo with fake data only.
 - Optional browser test: install Playwright separately and its Chromium browser; `npm run test:browser` (`CHROMIUM_PATH` may specify an installed executable).
 
-Current editable modules: `src/ui-1.6.2/`. Earlier UI releases, TS/React sources, previous dependencies and historic assets remain in the original repository as reference / cached-client compatibility. The root `deploy.yml` is an optional GitHub Actions workflow template, not required for branch-root GitHub Pages.
+Current editable modules: `src/ui-1.6.4/`. Earlier UI releases, TS/React sources, previous dependencies and historic assets remain in the original repository as reference / cached-client compatibility. The root `deploy.yml` is an optional GitHub Actions workflow template, not required for branch-root GitHub Pages.
 
 Rules reference (2014): [D&D Basic Rules – Adventuring / Resting](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/adventuring).
 

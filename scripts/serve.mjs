@@ -12,4 +12,4 @@ http.createServer(async(req,res)=>{
    if((await stat(file)).isDirectory())file=path.join(file,'index.html');
    res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-cache','Access-Control-Allow-Origin':'*'});res.end(await readFile(file));
  }catch{res.writeHead(404);res.end('Not found');}
-}).listen(port,'127.0.0.1',()=>console.log('Demo: http://127.0.0.1:'+port+'/owl-trackers/src/ui-1.6.2/demo.html?demo=1'));
+}).listen(port,'127.0.0.1',()=>console.log('Demo: http://127.0.0.1:'+port+'/owl-trackers/src/ui-1.6.4/demo.html?demo=1'));
